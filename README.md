@@ -7,6 +7,9 @@ There is nothing to install and no token to copy. Every client uses the same
 hosted server: you click **Connect**, sign in to EasyEnv as you normally do,
 approve access, and you are back in the chat.
 
+EasyEnv is not listed in the Claude, ChatGPT or Gemini directories yet, so
+searching for it there finds nothing. Add it by the URL below instead.
+
 ## Server URL
 
 ```
@@ -20,8 +23,30 @@ Settings → Connectors → **Add custom connector**, paste the URL above, then
 
 ## ChatGPT
 
-Settings → Apps & Connectors → **Create**, paste the URL above, choose OAuth,
-then sign in to EasyEnv.
+Settings → Apps & Connectors → Advanced settings, turn on **Developer mode**
+(paid plans). Then Apps & Connectors → **Create**, paste the URL above, choose
+OAuth, and sign in to EasyEnv.
+
+## Codex CLI
+
+```sh
+codex mcp add easyenv --url https://mcp.easyenv.io/mcp
+```
+
+It opens the EasyEnv sign-in in your browser; if not, run `codex mcp login easyenv`.
+
+## Gemini
+
+On gemini.google.com: Settings → Connected Apps → **Add a custom app**, paste
+the URL above and sign in (personal accounts in the US, for now).
+
+Gemini CLI:
+
+```sh
+gemini mcp add --scope user --transport http easyenv https://mcp.easyenv.io/mcp
+```
+
+Then run `/mcp auth easyenv` inside Gemini CLI to sign in.
 
 ## Claude Code
 
@@ -33,15 +58,28 @@ then sign in to EasyEnv.
 Or add the server directly:
 
 ```sh
-claude mcp add --transport http easyenv https://mcp.easyenv.io/mcp
+claude mcp add --scope user --transport http easyenv https://mcp.easyenv.io/mcp
 ```
 
 Run `/mcp` inside Claude Code to sign in.
 
 ## Other MCP clients
 
-Any client that supports remote MCP servers over Streamable HTTP with OAuth
-(Cursor, VS Code, Windsurf and others) can use the same URL.
+Cursor: add this to `~/.cursor/mcp.json`, then press Connect next to easyenv
+in Settings → MCP.
+
+```json
+{ "mcpServers": { "easyenv": { "url": "https://mcp.easyenv.io/mcp" } } }
+```
+
+VS Code:
+
+```sh
+code --add-mcp '{"name":"easyenv","type":"http","url":"https://mcp.easyenv.io/mcp"}'
+```
+
+Any other client that supports remote MCP servers over Streamable HTTP with
+OAuth can use the same URL.
 
 ## What it can do
 
