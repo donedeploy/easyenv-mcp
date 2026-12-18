@@ -1,0 +1,12 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.donedeploy/easyenv",
+  "title": "EasyEnv",
+  "description": "Create technical interviews, build hands-on labs and challenges, and manage EasyEnv workspaces.",
+  "version": "1.0.0",
+  "websiteUrl": "https://easyenv.io",
+  "repository": { "url": "https://github.com/donedeploy/easyenv-mcp", "source": "github" },
+  "remotes": [
+    { "type": "streamable-http", "url": "https://mcp.easyenv.io/mcp" }
+  ]
+}
